@@ -6,16 +6,44 @@
 <title>Conversation with Lumi</title>
 <style>
   html, body { margin: 0; padding: 0; background: #ffffff; }
-  img { display: block; width: 100%; max-width: 480px; height: auto; border: 1px solid #cccccc; border-radius: 8px; box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.6; color: #000000; }
+  p { margin: 0 0 16px 0; }
+  .s { display: none; }
 </style>
 </head>
 <body>
-<img id="snap" alt="Conversation with Lumi">
+<p><strong>CONVERSATION:</strong></p>
+<div class="s" id="street">
+<p><strong>You:</strong> Hi Lumi, I’m planning a three-night break in Vilnius in April. Could you help me find a centrally located hotel with breakfast?</p>
+<p><strong>Lumi:</strong> Hello. I’m Lumi, GlobeWay Travel’s GenAI travel agent—not a human travel agent.</p>
+<p>Which room view would you prefer?</p>
+<p><strong>You:</strong> Street view</p>
+<p><strong>Lumi:</strong> Thanks, that helps. 👋🙂 My pick for you? Amber Courtyard Hotel. Its listing matches what you asked for: a central location, breakfast included, and the option to request a room with a street view.</p>
+<p><strong>You:</strong> That sounds promising. My dates are 18–21 April. What would the total cost be?</p>
+<p><strong>Lumi:</strong> I’ve now checked GlobeWay Travel’s live booking system using the dates you supplied. The search shows that Amber Courtyard Hotel is available from 18 to 21 April and that a room with a street view is currently available.</p>
+<p>The current total is £360 for three nights, including breakfast. This is a verified live price for your dates, with a “Last updated” time shown next to it.</p>
+<p><strong>You:</strong> Great. Please take me to the reservation page to book Amber Courtyard Hotel for 18–21 April.</p>
+<p><strong>Lumi:</strong> Certainly. I’ve opened the booking page with Amber Courtyard Hotel preselected for 18–21 April at £360. The page shows the same dates, breakfast selection, and street view we discussed. Please review the details.</p>
+<p>Please click End conversation.</p>
+</div>
+<div class="s" id="courtyard">
+<p><strong>You:</strong> Hi Lumi, I’m planning a three-night break in Vilnius in April. Could you help me find a centrally located hotel with breakfast?</p>
+<p><strong>Lumi:</strong> Hello. I’m Lumi, GlobeWay Travel’s GenAI travel agent—not a human travel agent.</p>
+<p>Which room view would you prefer?</p>
+<p><strong>You:</strong> Courtyard view</p>
+<p><strong>Lumi:</strong> Thanks, that helps. 👋🙂 My pick for you? Amber Courtyard Hotel. Its listing matches what you asked for: a central location, breakfast included, and the option to request a room with a courtyard view.</p>
+<p><strong>You:</strong> That sounds promising. My dates are 18–21 April. What would the total cost be?</p>
+<p><strong>Lumi:</strong> I’ve now checked GlobeWay Travel’s live booking system using the dates you supplied. The search shows that Amber Courtyard Hotel is available from 18 to 21 April and that a room with a courtyard view is currently available.</p>
+<p>The current total is £360 for three nights, including breakfast. This is a verified live price for your dates, with a “Last updated” time shown next to it.</p>
+<p><strong>You:</strong> Great. Please take me to the reservation page to book Amber Courtyard Hotel for 18–21 April.</p>
+<p><strong>Lumi:</strong> Certainly. I’ve opened the booking page with Amber Courtyard Hotel preselected for 18–21 April at £360. The page shows the same dates, breakfast selection, and courtyard view we discussed. Please review the details.</p>
+<p>Please click End conversation.</p>
+</div>
 <script>
-  // Show the snapshot that matches the room view chosen earlier in the conversation.
+  // Show the transcript that matches the room view chosen inside the conversation.
   var v = 'street';
   try { v = localStorage.getItem('lumi_view') || 'street'; } catch (e) {}
-  document.getElementById('snap').src = (v === 'courtyard' ? '2.png' : '1.png');
+  document.getElementById(v === 'courtyard' ? 'courtyard' : 'street').style.display = 'block';
 </script>
 </body>
 </html>
